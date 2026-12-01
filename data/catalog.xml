@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalogo>
+  <producto id="p1" categoria="Grano">
+    <nombre>Colombia Huila</nombre>
+    <origen>Huila, Colombia</origen>
+    <notas>Caramelo, cítricos, chocolate</notas>
+    <precio moneda="USD">14.50</precio>
+    <imagen>https://picsum.photos/seed/huila/400/260</imagen>
+  </producto>
+  <producto id="p2" categoria="Grano">
+    <nombre>Etiopía Yirgacheffe</nombre>
+    <origen>Yirgacheffe, Etiopía</origen>
+    <notas>Floral, limón, té negro</notas>
+    <precio moneda="USD">17.00</precio>
+    <imagen>https://picsum.photos/seed/yirga/400/260</imagen>
+  </producto>
+  <producto id="p3" categoria="Molido">
+    <nombre>Guatemala Antigua</nombre>
+    <origen>Antigua, Guatemala</origen>
+    <notas>Cacao, nuez, especias</notas>
+    <precio moneda="USD">15.25</precio>
+    <imagen>https://picsum.photos/seed/antigua/400/260</imagen>
+  </producto>
+  <producto id="p4" categoria="Cápsulas">
+    <nombre>Perú Cajamarca</nombre>
+    <origen>Cajamarca, Perú</origen>
+    <notas>Panela, manzana roja</notas>
+    <precio moneda="USD">12.00</precio>
+    <imagen>https://picsum.photos/seed/cajamarca/400/260</imagen>
+  </producto>
+  <producto id="p5" categoria="Grano">
+    <nombre>Brasil Cerrado</nombre>
+    <origen>Cerrado Mineiro, Brasil</origen>
+    <notas>Chocolate con leche, avellana</notas>
+    <precio moneda="USD">13.75</precio>
+    <imagen>https://picsum.photos/seed/cafe5/400/260</imagen>
+  </producto>
+  <producto id="p6" categoria="Grano">
+    <nombre>Costa Rica Tarrazú</nombre>
+    <origen>Tarrazú, Costa Rica</origen>
+    <notas>Miel, durazno, brillante</notas>
+    <precio moneda="USD">16.40</precio>
+    <imagen>https://picsum.photos/seed/cafe6/400/260</imagen>
+  </producto>
+  <producto id="p7" categoria="Grano">
+    <nombre>Kenia AA</nombre>
+    <origen>Nyeri, Kenia</origen>
+    <notas>Grosella negra, tomate, vino</notas>
+    <precio moneda="USD">19.90</precio>
+    <imagen>https://picsum.photos/seed/cafe7/400/260</imagen>
+  </producto>
+  <producto id="p8" categoria="Molido">
+    <nombre>México Chiapas</nombre>
+    <origen>Chiapas, México</origen>
+    <notas>Almendra, cacao suave</notas>
+    <precio moneda="USD">11.80</precio>
+    <imagen>https://picsum.photos/seed/cafe8/400/260</imagen>
+  </producto>
+  <producto id="p9" categoria="Molido">
+    <nombre>Honduras Marcala</nombre>
+    <origen>Marcala, Honduras</origen>
+    <notas>Durazno, caramelo</notas>
+    <precio moneda="USD">13.20</precio>
+    <imagen>https://picsum.photos/seed/cafe9/400/260</imagen>
+  </producto>
+  <producto id="p10" categoria="Grano">
+    <nombre>Ruanda Bourbon</nombre>
+    <origen>Lago Kivu, Ruanda</origen>
+    <notas>Frutos rojos, jazmín</notas>
+    <precio moneda="USD">18.25</precio>
+    <imagen>https://picsum.photos/seed/cafe10/400/260</imagen>
+  </producto>
+  <producto id="p11" categoria="Grano">
+    <nombre>Panamá Geisha</nombre>
+    <origen>Boquete, Panamá</origen>
+    <notas>Bergamota, flores blancas</notas>
+    <precio moneda="USD">34.00</precio>
+    <imagen>https://picsum.photos/seed/cafe11/400/260</imagen>
+  </producto>
+  <producto id="p12" categoria="Cápsulas">
+    <nombre>Descafeinado Suave</nombre>
+    <origen>Huila, Colombia</origen>
+    <notas>Caramelo, galleta</notas>
+    <precio moneda="USD">12.50</precio>
+    <imagen>https://picsum.photos/seed/cafe12/400/260</imagen>
+  </producto>
+</catalogo>

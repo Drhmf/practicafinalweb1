@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Café Origen - Catálogo">
+  <title>Catálogo | Café Origen</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">Café Origen</a>
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="about.html">Nosotros</a></li>
+        <li><a href="catalog.html" aria-current="page">Catálogo</a></li>
+        <li><a href="contact.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section class="content">
+      <h1>Catálogo</h1>
+      <p>Este catálogo se genera dinámicamente desde <code>data/catalog.xml</code> usando <code>data/catalog.xsl</code>.</p>
+      <div id="catalog" class="grid" aria-live="polite">Cargando catálogo…</div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>&copy; 2026 Café Origen · Proyecto de ejemplo</p>
+  </footer>
+  <!-- Chrome 155+ eliminó XSLT del navegador; este polyfill de Google lo restaura. -->
+  <script src="https://cdn.jsdelivr.net/npm/xslt-polyfill@1.0.38/xslt-polyfill.min.js"></script>
+  <!-- Copia de data/catalog.xml y data/catalog.xsl para que funcione al abrir con doble clic (file://).
+       shortcut: si editas los archivos de data/, copia los cambios aquí también. -->
+  <script type="application/xml" id="xml-data">
+<?xml version="1.0" encoding="UTF-8"?>
+<catalogo>
+  <producto id="p1" categoria="Grano">
+    <nombre>Colombia Huila</nombre>
+    <origen>Huila, Colombia</origen>
+    <notas>Caramelo, cítricos, chocolate</notas>
+    <precio moneda="USD">14.50</precio>
+    <imagen>https://picsum.photos/seed/huila/400/260</imagen>
+  </producto>
+  <producto id="p2" categoria="Grano">
+    <nombre>Etiopía Yirgacheffe</nombre>
+    <origen>Yirgacheffe, Etiopía</origen>
+    <notas>Floral, limón, té negro</notas>
+    <precio moneda="USD">17.00</precio>
+    <imagen>https://picsum.photos/seed/yirga/400/260</imagen>
+  </producto>
+  <producto id="p3" categoria="Molido">
+    <nombre>Guatemala Antigua</nombre>
+    <origen>Antigua, Guatemala</origen>
+    <notas>Cacao, nuez, especias</notas>
+    <precio moneda="USD">15.25</precio>
+    <imagen>https://picsum.photos/seed/antigua/400/260</imagen>
+  </producto>
+  <producto id="p4" categoria="Cápsulas">
+    <nombre>Perú Cajamarca</nombre>
+    <origen>Cajamarca, Perú</origen>
+    <notas>Panela, manzana roja</notas>
+    <precio moneda="USD">12.00</precio>
+    <imagen>https://picsum.photos/seed/cajamarca/400/260</imagen>
+  </producto>
+  <producto id="p5" categoria="Grano">
+    <nombre>Brasil Cerrado</nombre>
+    <origen>Cerrado Mineiro, Brasil</origen>
+    <notas>Chocolate con leche, avellana</notas>
+    <precio moneda="USD">13.75</precio>
+    <imagen>https://picsum.photos/seed/cafe5/400/260</imagen>
+  </producto>
+  <producto id="p6" categoria="Grano">
+    <nombre>Costa Rica Tarrazú</nombre>
+    <origen>Tarrazú, Costa Rica</origen>
+    <notas>Miel, durazno, brillante</notas>
+    <precio moneda="USD">16.40</precio>
+    <imagen>https://picsum.photos/seed/cafe6/400/260</imagen>
+  </producto>
+  <producto id="p7" categoria="Grano">
+    <nombre>Kenia AA</nombre>
+    <origen>Nyeri, Kenia</origen>
+    <notas>Grosella negra, tomate, vino</notas>
+    <precio moneda="USD">19.90</precio>
+    <imagen>https://picsum.photos/seed/cafe7/400/260</imagen>
+  </producto>
+  <producto id="p8" categoria="Molido">
+    <nombre>México Chiapas</nombre>
+    <origen>Chiapas, México</origen>
+    <notas>Almendra, cacao suave</notas>
+    <precio moneda="USD">11.80</precio>
+    <imagen>https://picsum.photos/seed/cafe8/400/260</imagen>
+  </producto>
+  <producto id="p9" categoria="Molido">
+    <nombre>Honduras Marcala</nombre>
+    <origen>Marcala, Honduras</origen>
+    <notas>Durazno, caramelo</notas>
+    <precio moneda="USD">13.20</precio>
+    <imagen>https://picsum.photos/seed/cafe9/400/260</imagen>
+  </producto>
+  <producto id="p10" categoria="Grano">
+    <nombre>Ruanda Bourbon</nombre>
+    <origen>Lago Kivu, Ruanda</origen>
+    <notas>Frutos rojos, jazmín</notas>
+    <precio moneda="USD">18.25</precio>
+    <imagen>https://picsum.photos/seed/cafe10/400/260</imagen>
+  </producto>
+  <producto id="p11" categoria="Grano">
+    <nombre>Panamá Geisha</nombre>
+    <origen>Boquete, Panamá</origen>
+    <notas>Bergamota, flores blancas</notas>
+    <precio moneda="USD">34.00</precio>
+    <imagen>https://picsum.photos/seed/cafe11/400/260</imagen>
+  </producto>
+  <producto id="p12" categoria="Cápsulas">
+    <nombre>Descafeinado Suave</nombre>
+    <origen>Huila, Colombia</origen>
+    <notas>Caramelo, galleta</notas>
+    <precio moneda="USD">12.50</precio>
+    <imagen>https://picsum.photos/seed/cafe12/400/260</imagen>
+  </producto>
+</catalogo>
+  </script>
+  <script type="application/xml" id="xsl-data">
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+  <xsl:output method="html" encoding="UTF-8"/>
+  <xsl:template match="/catalogo">
+    <xsl:for-each select="producto">
+      <xsl:sort select="nombre"/>
+      <article class="card product">
+        <img src="{imagen}" alt="Bolsa de café {nombre}" loading="lazy"/>
+        <span class="tag"><xsl:value-of select="@categoria"/></span>
+        <h2><xsl:value-of select="nombre"/></h2>
+        <p><strong>Origen:</strong><xsl:text> </xsl:text><xsl:value-of select="origen"/></p>
+        <p><strong>Notas:</strong><xsl:text> </xsl:text><xsl:value-of select="notas"/></p>
+        <p class="price"><xsl:value-of select="precio/@moneda"/> $<xsl:value-of select="format-number(precio, '0.00')"/></p>
+      </article>
+    </xsl:for-each>
+  </xsl:template>
+</xsl:stylesheet>
+  </script>
+  <script>
+    // En servidor (GitHub Pages) lee data/*.xml; con file:// usa la copia de arriba.
+    const parse = t => new DOMParser().parseFromString(t.trim(), "application/xml");
+    const inline = id => document.getElementById(id).textContent;
+    const load = (url, id) => location.protocol === "file:"
+      ? Promise.resolve(parse(inline(id)))
+      : fetch(url).then(r => r.text()).then(parse).catch(() => parse(inline(id)));
+
+    Promise.all([load("data/catalog.xml", "xml-data"), load("data/catalog.xsl", "xsl-data")])
+      .then(([xml, xsl]) => {
+        const proc = new XSLTProcessor();
+        proc.importStylesheet(xsl);
+        document.getElementById("catalog").replaceChildren(proc.transformToFragment(xml, document));
+      })
+      .catch(() => {
+        document.getElementById("catalog").textContent = "No se pudo cargar el catálogo.";
+      });
+  </script>
+</body>
+</html>
